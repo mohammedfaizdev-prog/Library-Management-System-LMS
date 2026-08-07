@@ -15,55 +15,180 @@ enum UserStatus {
 }
 
 model Role {
-  id            String   @id @default(uuid())
+  id String @id @default(uuid())
 
-  name          String   @unique
-  description   String?
+  name        String  @unique
+  description String?
 
-  users         User[]
+  users User[]
 
-  isDeleted     Boolean  @default(false)
+  isDeleted Boolean @default(false)
 
-  createdAt     DateTime @default(now())
-  updatedAt     DateTime @updatedAt
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 
-  createdBy     String?
-  updatedBy     String?
+  createdBy String?
+  updatedBy String?
 
   @@map("roles")
 }
 
 model User {
-  id              String      @id @default(uuid())
+  id String @id @default(uuid())
 
-  firstName       String
-  lastName        String
+  firstName String
+  lastName  String
 
-  email           String      @unique
-  password        String
+  email    String @unique
+  password String
 
-  phone           String?
-  avatar          String?
+  phone  String?
+  avatar String?
 
-  status          UserStatus  @default(ACTIVE)
+  status UserStatus @default(ACTIVE)
 
-  emailVerified   Boolean     @default(false)
-  lastLogin       DateTime?
+  emailVerified Boolean   @default(false)
+  lastLogin     DateTime?
 
-  roleId          String
-  role            Role @relation(fields: [roleId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  roleId String
+  role   Role   @relation(fields: [roleId], references: [id], onDelete: Restrict, onUpdate: Cascade)
 
-  isDeleted       Boolean     @default(false)
+  isDeleted Boolean @default(false)
 
-  createdAt       DateTime    @default(now())
-  updatedAt       DateTime    @updatedAt
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 
-  createdBy       String?
-  updatedBy       String?
+  createdBy String?
+  updatedBy String?
 
   @@index([email])
   @@index([roleId])
   @@index([status])
-
   @@map("users")
+}
+
+model Category {
+  id          String  @id @default(uuid())
+  name        String  @unique
+  description String?
+
+  isDeleted Boolean @default(false)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  createdBy String?
+  updatedBy String?
+
+  books Book[]
+
+  @@map("categories")
+}
+
+model Publisher {
+  id   String @id @default(uuid())
+  name String @unique
+
+  email   String?
+  phone   String?
+  website String?
+  address String?
+
+  isDeleted Boolean @default(false)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  createdBy String?
+  updatedBy String?
+
+  books Book[]
+
+  @@map("publishers")
+}
+
+model Author {
+  id String @id @default(uuid())
+
+  firstName String
+  lastName  String
+
+  biography String?
+
+  isDeleted Boolean @default(false)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  createdBy String?
+  updatedBy String?
+
+  books BookAuthor[]
+
+  @@map("authors")
+}
+
+model Book {
+  id String @id @default(uuid())
+
+  isbn String @unique
+
+  title String
+
+  description String?
+
+  language String?
+
+  edition String?
+
+  publicationYear Int?
+
+  pages Int?
+
+  price Float?
+
+  shelfLocation String?
+
+  coverImage String?
+
+  totalCopies Int @default(1)
+
+  availableCopies Int @default(1)
+
+  status String @default("AVAILABLE")
+
+  categoryId String
+
+  publisherId String
+
+  category Category @relation(fields: [categoryId], references: [id])
+
+  publisher Publisher @relation(fields: [publisherId], references: [id])
+
+  authors BookAuthor[]
+
+  isDeleted Boolean @default(false)
+
+  createdAt DateTime @default(now())
+
+  updatedAt DateTime @updatedAt
+
+  createdBy String?
+
+  updatedBy String?
+
+  @@map("books")
+}
+
+model BookAuthor {
+  bookId String
+
+  authorId String
+
+  book Book @relation(fields: [bookId], references: [id])
+
+  author Author @relation(fields: [authorId], references: [id])
+
+  @@id([bookId, authorId])
+  @@map("book_authors")
 }

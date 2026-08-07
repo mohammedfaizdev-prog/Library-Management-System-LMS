@@ -112,14 +112,19 @@ class AuthService {
 
     async updateProfile(userId, data) {
 
-        const user =
-            await authRepository.updateUserProfile(
-                userId,
-                data
-            );
+    const user =
+        await authRepository.updateUserProfile(
+            userId,
+            {
+                firstName: data.firstName,
+                lastName: data.lastName,
+                phone: data.phone,
+                avatar: data.avatar
+            }
+        );
 
-        return toUserResponse(user);
-    }
+    return toUserResponse(user);
+}
 
 }
 

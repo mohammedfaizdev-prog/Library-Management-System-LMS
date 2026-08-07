@@ -49,7 +49,27 @@ const loginSchema = Joi.object({
         .required()
 });
 
+const updateProfileSchema = Joi.object({
+    firstName: Joi.string()
+        .trim()
+        .min(2)
+        .max(50),
+
+    lastName: Joi.string()
+        .trim()
+        .min(2)
+        .max(50),
+
+    phone: Joi.string()
+        .pattern(/^[6-9]\d{9}$/),
+
+    avatar: Joi.string()
+        .uri()
+        .allow(null, "")
+}).min(1);
+
 module.exports = {
     registerSchema,
-    loginSchema
+    loginSchema,
+    updateProfileSchema
 };
