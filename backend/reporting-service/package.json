@@ -1,0 +1,9 @@
+{
+  "name": "@lms/reporting-service",
+  "version": "1.0.0",
+  "main": "server.js",
+  "scripts": {
+    "dev": "nodemon server.js",
+    "start": "node server.js"
+  }
+}

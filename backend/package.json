@@ -1,0 +1,28 @@
+{
+  "name": "library-management-backend",
+  "private": true,
+  "version": "1.0.0",
+  "workspaces": [
+    "shared",
+    "api-gateway",
+    "auth-service",
+    "library-service",
+    "member-service",
+    "transaction-service",
+    "file-service",
+    "reporting-service"
+  ],
+  "scripts": {
+    "install:all": "npm install --workspaces",
+    "dev:auth": "npm run dev --workspace=auth-service",
+    "dev:gateway": "npm run dev --workspace=api-gateway",
+    "dev:library": "npm run dev --workspace=library-service",
+    "dev:member": "npm run dev --workspace=member-service",
+    "dev:transaction": "npm run dev --workspace=transaction-service",
+    "dev:file": "npm run dev --workspace=file-service",
+    "dev:reporting": "npm run dev --workspace=reporting-service"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}

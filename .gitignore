@@ -1,0 +1,33 @@
+# Node Modules
+node_modules/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# Environment Files
+.env
+.env.local
+.env.*
+
+# Prisma
+database/generated/
+
+# Build
+dist/
+build/
+
+# Coverage
+coverage/
+
+# VS Code
+.vscode/
+
+# OS Files
+.DS_Store
+Thumbs.db
+
+# Temporary
+tmp/
+temp/
