@@ -86,21 +86,23 @@ model Category {
 }
 
 model Publisher {
-  id   String @id @default(uuid())
-  name String @unique
+  id          String   @id @default(uuid())
+  name        String   @unique
 
-  email   String?
-  phone   String?
-  website String?
-  address String?
+  description String?
 
-  isDeleted Boolean @default(false)
+  website     String?
+  email       String?
+  phone       String?
+  address     String?
 
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  isDeleted   Boolean  @default(false)
 
-  createdBy String?
-  updatedBy String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  createdBy   String?
+  updatedBy   String?
 
   books Book[]
 
