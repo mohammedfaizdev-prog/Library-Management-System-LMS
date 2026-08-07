@@ -3,13 +3,12 @@ const prisma = require("../../../../shared/config/prisma");
 class CategoryRepository {
 
     async findCategoryByName(name) {
-        return prisma.category.findFirst({
-            where: {
-                name,
-                isDeleted: false,
-            },
-        });
-    }
+    return prisma.category.findFirst({
+        where: {
+            name,
+        },
+    });
+}
 
     async findCategoryById(id) {
         return prisma.category.findFirst({
