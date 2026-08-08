@@ -86,23 +86,23 @@ model Category {
 }
 
 model Publisher {
-  id          String   @id @default(uuid())
-  name        String   @unique
+  id   String @id @default(uuid())
+  name String @unique
 
   description String?
 
-  website     String?
-  email       String?
-  phone       String?
-  address     String?
+  website String?
+  email   String?
+  phone   String?
+  address String?
 
-  isDeleted   Boolean  @default(false)
+  isDeleted Boolean @default(false)
 
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 
-  createdBy   String?
-  updatedBy   String?
+  createdBy String?
+  updatedBy String?
 
   books Book[]
 
@@ -179,6 +179,8 @@ model Book {
 
   updatedBy String?
 
+  borrowings Borrowing[]
+
   @@map("books")
 }
 
@@ -195,14 +197,13 @@ model BookAuthor {
   @@map("book_authors")
 }
 
-
 model Member {
   id String @id @default(uuid())
 
   firstName String
   lastName  String
 
-  email String @unique
+  email String  @unique
   phone String?
 
   membershipNumber String @unique
@@ -219,5 +220,40 @@ model Member {
   createdBy String?
   updatedBy String?
 
+  borrowings Borrowing[] // <-- REQUIRED
+
   @@map("members")
+}
+
+model Borrowing {
+  id String @id @default(uuid())
+
+  memberId String
+  bookId   String
+
+  member Member @relation(fields: [memberId], references: [id])
+  book   Book   @relation(fields: [bookId], references: [id])
+
+  borrowDate DateTime  @default(now())
+  dueDate    DateTime
+  returnDate DateTime?
+
+  status String @default("BORROWED")
+
+  fine Float @default(0)
+
+  remarks String?
+
+  isDeleted Boolean @default(false)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  createdBy String?
+  updatedBy String?
+
+  @@index([memberId])
+  @@index([bookId])
+  @@index([status])
+  @@map("borrowings")
 }
