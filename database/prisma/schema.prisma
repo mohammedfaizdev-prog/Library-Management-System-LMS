@@ -181,6 +181,8 @@ model Book {
 
   borrowings Borrowing[]
 
+  reservations Reservation[]
+
   @@map("books")
 }
 
@@ -222,6 +224,8 @@ model Member {
 
   borrowings Borrowing[] // <-- REQUIRED
 
+  reservations Reservation[]
+
   @@map("members")
 }
 
@@ -256,4 +260,30 @@ model Borrowing {
   @@index([bookId])
   @@index([status])
   @@map("borrowings")
+}
+
+model Reservation {
+  id String @id @default(uuid())
+
+  memberId String
+  bookId   String
+
+  member Member @relation(fields: [memberId], references: [id])
+  book   Book   @relation(fields: [bookId], references: [id])
+
+  reservationDate DateTime @default(now())
+  status          String   @default("PENDING")
+
+  isDeleted Boolean @default(false)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  createdBy String?
+  updatedBy String?
+
+  @@index([memberId])
+  @@index([bookId])
+  @@index([status])
+  @@map("reservations")
 }

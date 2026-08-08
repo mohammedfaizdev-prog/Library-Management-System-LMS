@@ -8,6 +8,10 @@ const memberRoutes = require("../modules/member");
 const borrowingRoutes = require("../modules/borrowing");
 const fineRoutes = require("../modules/fine");
 
+const reservationRoutes = require(
+    "../modules/reservation"
+);
+
 const router = express.Router();
 
 router.use("/categories", categoryRoutes);
@@ -17,5 +21,9 @@ router.use("/books", bookRoutes);
 router.use("/members", memberRoutes);
 router.use("/borrowings", borrowingRoutes);
 router.use("/fines", fineRoutes);
+router.use(
+    "/reservations",
+    reservationRoutes
+);
 
 module.exports = router;
