@@ -194,3 +194,30 @@ model BookAuthor {
   @@id([bookId, authorId])
   @@map("book_authors")
 }
+
+
+model Member {
+  id String @id @default(uuid())
+
+  firstName String
+  lastName  String
+
+  email String @unique
+  phone String?
+
+  membershipNumber String @unique
+
+  address String?
+
+  status String @default("ACTIVE")
+
+  isDeleted Boolean @default(false)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  createdBy String?
+  updatedBy String?
+
+  @@map("members")
+}

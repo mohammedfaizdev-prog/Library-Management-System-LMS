@@ -7,7 +7,7 @@ const {
     updateAuthorSchema,
 } = require("./validation");
 
-const validate = require("../../../../shared/middleware/validate.middleware");
+const validate = require("../../../../shared/middleware/validation.middleware");
 
 const authMiddleware = require("../../../../shared/middleware/auth.middleware");
 
