@@ -6,6 +6,7 @@ const authorRoutes = require("../modules/author");
 const bookRoutes = require("../modules/book");
 const memberRoutes = require("../modules/member");
 const borrowingRoutes = require("../modules/borrowing");
+const fineRoutes = require("../modules/fine");
 
 const router = express.Router();
 
@@ -15,5 +16,6 @@ router.use("/authors", authorRoutes);
 router.use("/books", bookRoutes);
 router.use("/members", memberRoutes);
 router.use("/borrowings", borrowingRoutes);
+router.use("/fines", fineRoutes);
 
 module.exports = router;
